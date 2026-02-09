@@ -22,19 +22,29 @@ async def fetch_linkedin_batch(client: httpx.AsyncClient, query: str, location: 
 
         soup = BeautifulSoup(resp.text, "html.parser")
         for card in soup.find_all("li"):
-            title = card.find("h3", class_="base-search-card__title")
-            company = card.find("h4", class_="base-search-card__subtitle")
-            link = card.find("a", class_="base-card__full-link")
+            title_tag = card.find("h3", class_="base-search-card__title")
+            company_tag = card.find("h4", class_="base-search-card__subtitle")
+            link_tag = card.find("a", class_="base-card__full-link")
+            logo_img = card.find("img", class_="artdeco-entity-image")
             
-            if title and company and link:
-                clean_url = link["href"].split("?")[0]
+            if title_tag and company_tag and link_tag:
+                title = title_tag.get_text(strip=True)
+                company = company_tag.get_text(strip=True)
+                url_link = link_tag["href"].split("?")[0]
+                
+                # Se o nome da empresa vier vazio ou estranho, usamos fallback
+                company = company if company and len(company) > 1 else "Empresa no LinkedIn"
+                
+                logo_url = str(logo_img["data-delayed-url"]) if logo_img and logo_img.has_attr("data-delayed-url") else None
+                
                 jobs.append(Job(
-                    id=clean_url,
-                    title=title.get_text(strip=True),
-                    company=company.get_text(strip=True),
-                    url=clean_url,
+                    id=url_link,
+                    title=title,
+                    company=company,
+                    url=url_link,
                     description="",
                     source="LinkedIn",
+                    logo=logo_url,
                     matched_query=query
                 ))
     except Exception as e:
@@ -50,7 +60,8 @@ async def fetch_linkedin_jobs(user_stacks: str = "") -> List[Job]:
     
     if user_stacks:
         for s in user_stacks.split(","):
-            queries.append(f"{s.strip()} developer")
+            if s.strip():
+                queries.append(f"{s.strip()} developer")
 
     queries = list(set(queries))[:10]
     

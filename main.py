@@ -5,9 +5,15 @@ from fastapi.responses import HTMLResponse
 from typing import List, Optional
 
 from app.engine import AtlasEngine
-from app.models import Job, FitLevel, UserProfile
+from app.models import Job, UserProfile
 
 app = FastAPI(title="Atlas Match Engine", version="1.1.0")
+
+# Garante que as pastas existam
+import os
+os.makedirs("app/static", exist_ok=True)
+os.makedirs("app/ui/templates", exist_ok=True)
+
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/ui/templates")
 engine = AtlasEngine()
@@ -19,16 +25,18 @@ async def dashboard(request: Request):
 @app.post("/atlas/profile")
 async def set_profile(profile: UserProfile):
     engine.update_profile(profile)
-    return {"status": "success"}
+    return {"status": "success", "message": "Perfil atualizado"}
 
 @app.post("/atlas/refresh")
-async def refresh():
-    await engine.run_pipeline()
-    return {"status": "success"}
+async def refresh(background_tasks: BackgroundTasks):
+    # Executamos em background para não travar a requisição HTTP
+    background_tasks.add_task(engine.run_pipeline)
+    return {"status": "success", "message": "Busca iniciada em background"}
 
 @app.get("/atlas/matches", response_model=List[Job])
 async def get_matches():
-    return engine.load_jobs()
+    # Retorna o que estiver na memória ou no arquivo
+    return engine.processed_jobs if engine.processed_jobs else engine.load_jobs()
 
 @app.get("/")
 def root():

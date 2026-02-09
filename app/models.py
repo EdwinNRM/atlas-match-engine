@@ -10,6 +10,7 @@ class Job(BaseModel):
     url: str
     description: str
     source: str
+    logo: Optional[str] = None
     matched_query: str = ""
     matched_keywords: List[str] = Field(default_factory=list)
     score: int = 0

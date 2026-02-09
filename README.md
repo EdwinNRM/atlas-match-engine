@@ -18,10 +18,38 @@ Instead of being just another job scraper, Atlas acts as a **profile-aware match
 2. Atlas expands queries intelligently and fetches jobs from public endpoints.
 3. Each opportunity is scored internally and translated into human-readable compatibility levels.
 4. The dashboard shows:
-
    * Compatibility level
    * Source of the job
    * Why the match happened
+
+## 🚀 Getting Started
+
+### Prerequisites
+* Python 3.11 or higher
+
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone git@github.com:EdwinNRM/atlas-match-engine.git
+   cd atlas-match-engine
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+To start the engine and the control panel:
+```bash
+python run.py
+```
+Access the dashboard at: **http://127.0.0.1:8001/atlas/dashboard**
+
+### Testing the Engine (CLI)
+If you want to run a quick test of the ingestion and matching logic without the web interface:
+```bash
+python run_cli.py
+```
 
 ## 🧩 Architecture
 
@@ -42,7 +70,6 @@ Atlas only uses public endpoints and feeds.
 ## 🚀 Future Vision
 
 Atlas is being developed as a modular system capable of:
-
 * Profile-based opportunity discovery
 * Market insights
 * Skill gap analysis

@@ -22,6 +22,10 @@ Instead of being just another job scraper, Atlas acts as a **profile-aware match
    * Source of the job
    * Why the match happened
 
+### Calliope Profile
+
+The Atlas can be enriched by the Calliope Profile, an optional contextual input that is part of the Calliope ecosystem. When present, Atlas utilizes these additional signals (focus, stacks, and intent) to refine matching, while remaining an independent and functional service even without this profile.
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -76,5 +80,3 @@ Atlas is being developed as a modular system capable of:
 * ResumeOS native integration
 
 ---
-
-Built as part of the ResumeOS ecosystem.

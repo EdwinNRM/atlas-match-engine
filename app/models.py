@@ -13,6 +13,7 @@ class Job(BaseModel):
     logo: Optional[str] = None
     matched_query: str = ""
     matched_keywords: List[str] = Field(default_factory=list)
+    match_reason: Optional[str] = None
     score: int = 0
     fit_level: FitLevel = FitLevel.LOW
     published_date: Optional[datetime] = None

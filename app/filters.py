@@ -1,8 +1,8 @@
-from typing import List, Tuple, Dict
+from typing import List, Tuple, Dict, Optional
 from app.models import Job, FitLevel
 from app.config import KEYWORD_WEIGHTS, FitThresholds
 
-def calculate_score(job: Job, custom_weights: Dict[str, int] = None) -> Tuple[int, FitLevel, List[str]]:
+def calculate_score(job: Job, custom_weights: Optional[Dict[str, int]] = None) -> Tuple[int, FitLevel, List[str]]:
     score = 0
     found_keywords = []
     

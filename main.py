@@ -6,6 +6,7 @@ from typing import List, Optional
 
 from app.engine import AtlasEngine
 from app.models import Job, UserProfile
+from app.schemas.calliope_profile import CalliopeProfile
 
 app = FastAPI(title="Atlas Match Engine", version="1.1.0")
 
@@ -23,9 +24,14 @@ async def dashboard(request: Request):
     return templates.TemplateResponse("atlas_dashboard.html", {"request": request})
 
 @app.post("/atlas/profile")
-async def set_profile(profile: UserProfile):
-    engine.update_profile(profile)
-    return {"status": "success", "message": "Perfil atualizado"}
+async def set_profile(profile: CalliopeProfile):
+    """
+    Recebe um Calliope Profile como input contextual opcional.
+    Este profile enriquece o matching, permitindo decisões mais precisas baseadas 
+    na identidade profissional estruturada, sem criar dependências rígidas.
+    """
+    engine.update_calliope_profile(profile)
+    return {"status": "profile loaded"}
 
 @app.post("/atlas/refresh")
 async def refresh(background_tasks: BackgroundTasks):
